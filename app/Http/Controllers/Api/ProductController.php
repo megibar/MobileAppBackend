@@ -25,6 +25,13 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
+        $role = strtolower(trim((string) ($request->user()->role ?? 'buyer')));
+        if (!in_array($role, ['farmer', 'admin'], true)) {
+            return response()->json([
+                'message' => 'Only farmers can list products for sale.',
+            ], 403);
+        }
+
         $validated = $request->validate([
             'crop'               => 'required|string|max:100',
             'market'             => 'required|string|max:120',

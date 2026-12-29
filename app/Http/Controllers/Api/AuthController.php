@@ -15,12 +15,14 @@ class AuthController extends Controller
             'name'     => ['required', 'string', 'max:120'],
             'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:4'],
+            'role'     => ['nullable', 'string', 'in:farmer,buyer,admin'],
         ]);
 
         $user = User::create([
             'name'     => $validated['name'],
             'email'    => strtolower(trim($validated['email'])),
             'password' => Hash::make($validated['password']),
+            'role'     => strtolower(trim($validated['role'] ?? 'buyer')),
         ]);
 
         $token = $user->createToken('ethiomarket-app')->plainTextToken;
@@ -32,6 +34,7 @@ class AuthController extends Controller
                 'id'    => $user->id,
                 'name'  => $user->name,
                 'email' => $user->email,
+                'role'  => $user->role ?? 'buyer',
             ],
         ], 201);
     }
@@ -61,6 +64,7 @@ class AuthController extends Controller
                 'id'    => $user->id,
                 'name'  => $user->name,
                 'email' => $user->email,
+                'role'  => $user->role ?? 'buyer',
             ],
         ]);
     }

@@ -35,6 +35,13 @@ class OrderController extends Controller
 
     public function store(Request $request): JsonResponse
     {
+        $role = strtolower(trim((string) ($request->user()->role ?? 'buyer')));
+        if ($role !== 'buyer') {
+            return response()->json([
+                'message' => 'Only buyers can place orders.',
+            ], 403);
+        }
+
         $validated = $request->validate([
             'product_id' => ['required', 'integer', 'exists:products,id'],
             'quantity' => ['required', 'numeric', 'min:0.01'],

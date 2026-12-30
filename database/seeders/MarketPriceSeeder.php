@@ -10,23 +10,23 @@ class MarketPriceSeeder extends Seeder
     public function run(): void
     {
         $rows = [
-            ['commodity' => 'Teff',  'market' => 'Addis Ababa', 'price' => 8500, 'unit' => 'quintal', 'status' => 'approved'],
-            ['commodity' => 'Maize', 'market' => 'Addis Ababa', 'price' => 3600, 'unit' => 'quintal', 'status' => 'approved'],
-            ['commodity' => 'Wheat', 'market' => 'Addis Ababa', 'price' => 4800, 'unit' => 'quintal', 'status' => 'approved'],
-            ['commodity' => 'Teff',  'market' => 'Hawassa',     'price' => 8200, 'unit' => 'quintal', 'status' => 'approved'],
-            ['commodity' => 'Maize', 'market' => 'Hawassa',     'price' => 3400, 'unit' => 'quintal', 'status' => 'approved'],
-            ['commodity' => 'Wheat', 'market' => 'Hawassa',     'price' => 4600, 'unit' => 'quintal', 'status' => 'approved'],
-            ['commodity' => 'Teff',  'market' => 'Bahir Dar',   'price' => 8000, 'unit' => 'quintal', 'status' => 'approved'],
-            ['commodity' => 'Maize', 'market' => 'Bahir Dar',   'price' => 3500, 'unit' => 'quintal', 'status' => 'approved'],
-            ['commodity' => 'Wheat', 'market' => 'Bahir Dar',   'price' => 4700, 'unit' => 'quintal', 'status' => 'approved'],
-            ['commodity' => 'Teff',  'market' => 'Adama',       'price' => 8300, 'unit' => 'quintal', 'status' => 'approved'],
-            ['commodity' => 'Maize', 'market' => 'Adama',       'price' => 3550, 'unit' => 'quintal', 'status' => 'approved'],
-            ['commodity' => 'Wheat', 'market' => 'Adama',       'price' => 4750, 'unit' => 'quintal', 'status' => 'approved'],
+            ['crop' => 'Teff',  'market' => 'Addis Ababa', 'unit' => 'kg', 'quantity' => 100, 'price' => 85, 'status' => 'approved'],
+            ['crop' => 'Maize', 'market' => 'Addis Ababa', 'unit' => 'kg', 'quantity' => 100, 'price' => 36, 'status' => 'approved'],
+            ['crop' => 'Wheat', 'market' => 'Addis Ababa', 'unit' => 'kg', 'quantity' => 100, 'price' => 48, 'status' => 'approved'],
+            ['crop' => 'Teff',  'market' => 'Hawassa',     'unit' => 'kg', 'quantity' => 100, 'price' => 82, 'status' => 'approved'],
+            ['crop' => 'Maize', 'market' => 'Hawassa',     'unit' => 'kg', 'quantity' => 100, 'price' => 34, 'status' => 'approved'],
+            ['crop' => 'Wheat', 'market' => 'Hawassa',     'unit' => 'kg', 'quantity' => 100, 'price' => 46, 'status' => 'approved'],
+            ['crop' => 'Teff',  'market' => 'Bahir Dar',   'unit' => 'kg', 'quantity' => 100, 'price' => 80, 'status' => 'approved'],
+            ['crop' => 'Maize', 'market' => 'Bahir Dar',   'unit' => 'kg', 'quantity' => 100, 'price' => 35, 'status' => 'approved'],
+            ['crop' => 'Wheat', 'market' => 'Bahir Dar',   'unit' => 'kg', 'quantity' => 100, 'price' => 47, 'status' => 'approved'],
+            ['crop' => 'Teff',  'market' => 'Adama',       'unit' => 'kg', 'quantity' => 100, 'price' => 83, 'status' => 'approved'],
+            ['crop' => 'Maize', 'market' => 'Adama',       'unit' => 'kg', 'quantity' => 100, 'price' => 35.5, 'status' => 'approved'],
+            ['crop' => 'Wheat', 'market' => 'Adama',       'unit' => 'kg', 'quantity' => 100, 'price' => 47.5, 'status' => 'approved'],
         ];
 
         foreach ($rows as $row) {
             DB::table('market_prices')->updateOrInsert(
-                ['commodity' => $row['commodity'], 'market' => $row['market']],
+                ['crop' => $row['crop'], 'market' => $row['market']],
                 array_merge($row, [
                     'updated_at' => now(),
                     'created_at' => now(),
@@ -35,3 +35,4 @@ class MarketPriceSeeder extends Seeder
         }
     }
 }
+
